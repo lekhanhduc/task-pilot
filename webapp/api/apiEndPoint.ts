@@ -1,0 +1,16 @@
+export const API_ENDPOINTS = {
+  AUTH_LOGIN: "/api/auth/login",
+  AUTH_REFRESH: "/api/auth/refresh",
+  AUTH_LOGOUT: "/api/auth/logout",
+  AUTH_ME: "/api/auth/me",
+  USERS: "/api/users",
+  USER_MY_TOKEN_USAGE: "/api/users/me/token-usage",
+  JOBS: "/api/jobs",
+  JOB_BY_ID: (id: number | string) => `/api/jobs/${id}`,
+  JOB_STEPS: (jobId: number | string) => `/api/job-steps?jobId=${jobId}`,
+  JOB_STEP_DETAIL: (id: number | string) => `/api/job-steps/${id}`,
+  INTEGRATION_SETTINGS: "/api/integration-settings",
+  INTEGRATION_SETTINGS_STATUS: "/api/integration-settings/status",
+  INTEGRATION_SETTINGS_VERIFY: "/api/integration-settings/verify",
+  NOTIFICATION_SETTINGS: "/api/notification-settings",
+} as const;

@@ -6,22 +6,26 @@
 
 ## Tính năng chính
 
-- **Tự động hóa End-to-End 8 bước**:
-  1. `FETCH_JIRA` — Lấy thông tin chi tiết Jira ticket (`key`, `summary`, `description`, `issueType`).
-  2. `SETUP_SANDBOX` — Tạo workspace cô lập theo user (`user-{userId}/job-{jobId}`), clone repo và tạo feature branch.
-  3. `CALL_AGENT` — AI Agent (ReAct Loop với `FileTools`, `MavenTools`) đọc, phân tích và chỉnh sửa code.
-  4. `RUN_TEST` — Chạy verify/unit tests trong sandbox; nếu fail tự động gọi AI phân tích log lỗi và sửa code (tối đa 3 lần).
-  5. `COMMIT_PUSH` — Commit các thay đổi và push feature branch lên GitHub.
-  6. `CREATE_PR` — Mở Pull Request trên GitHub kèm mô tả tóm tắt của AI.
-  7. `UPDATE_JIRA` — Comment kết quả thực thi và link Pull Request vào Jira ticket.
-  8. `SEND_NOTIFICATION` — Gửi báo cáo kết quả (`SUCCESS` / `FAILED`) qua Email HTML hoặc Discord Webhook.
+- **Pipeline tự động End-to-End 8 bước** từ Jira Ticket đến Pull Request & thông báo kết quả:
+
+  | Bước | Stage | Mô tả |
+  | :---: | :--- | :--- |
+  | 1 | `FETCH_JIRA` | Lấy thông tin chi tiết Jira ticket (`key`, `summary`, `description`, `issueType`) |
+  | 2 | `SETUP_SANDBOX` | Tạo workspace cô lập theo user (`user-{userId}/job-{jobId}`), clone repo và tạo feature branch |
+  | 3 | `CALL_AGENT` | AI Agent (ReAct Loop với `FileTools`, `MavenTools`) đọc, phân tích và chỉnh sửa code |
+  | 4 | `RUN_TEST` | Chạy unit tests trong sandbox; nếu lỗi tự động gọi AI sửa code (tối đa 3 lần) |
+  | 5 | `COMMIT_PUSH` | Commit thay đổi và push feature branch lên GitHub |
+  | 6 | `CREATE_PR` | Mở Pull Request trên GitHub kèm tóm tắt thay đổi của AI |
+  | 7 | `UPDATE_JIRA` | Comment kết quả thực thi và link Pull Request lên Jira ticket |
+  | 8 | `SEND_NOTIFICATION` | Gửi báo cáo kết quả (`SUCCESS` / `FAILED`) qua Email HTML hoặc Discord Webhook |
+
 - **Giám sát Real-time trên Dashboard**:
   - Theo dõi **Pipeline thực thi** với hiệu ứng xoay trực quan và tự động đồng bộ mỗi 3 giây.
   - Xem log terminal chi tiết của từng bước, link Pull Request, thời gian chạy và thống kê Input / Output / Total tokens.
 - **Xác thực, Phân quyền & Bảo mật**:
   - Đăng nhập bằng JWT Access Token + Refresh Token HttpOnly Cookie (`ADMIN`, `DEVELOPER`, `VIEWER`).
-  - Cô lập dữ liệu (`jobs`, `job_steps`, cài đặt tích hợp, cài đặt thông báo) và thư mục sandbox theo từng user.
-  - Mã hóa các secret nhạy cảm (Jira API Token, GitHub PAT) trong PostgreSQL bằng **AES-GCM** (`ENCRYPTION_KEY`).
+  - Cô lập dữ liệu (`jobs`, `job_steps`, tích hợp, thông báo) và thư mục sandbox theo từng user.
+  - Mã hóa secret nhạy cảm (Jira API Token, GitHub PAT) trong PostgreSQL bằng **AES-GCM** (`ENCRYPTION_KEY`).
 - **Quản trị & Theo dõi Token theo tháng**:
   - User đang đăng nhập theo dõi trực tiếp lượng token đã dùng / hạn mức tháng (`GET /api/users/me/token-usage`) trên Sidebar.
   - Admin xem tổng quan tài khoản, số job và lượng token sử dụng hàng tháng của từng thành viên (`GET /api/users`) trong tab **Quản trị**.
