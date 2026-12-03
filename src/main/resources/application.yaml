@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: task-pilot
+  config:
+    import: optional:file:.env[.properties]
+
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/taskpilot
+    username: postgres
+    password: 123456
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  ai:
+    anthropic:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: https://api.deepseek.com/anthropic
+      chat:
+        model: deepseek-v4-flash
+        max-tokens: 16384
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: rabbitmq
+    password: rabbitmq
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        debug: false
+    default-encoding: UTF-8
+
+app:
+  encryption-key: ${ENCRYPTION_KEY:}
+  jwt:
+    secret-key: ${JWT_SECRET:URGiPIf7owgimWNVNi9Y1DCMR6aRW7HXLjA9HZr2tWo}
+    issuer: ${JWT_ISSUER:https://taskpilot.local}
+    access-token-expiration-minutes: ${JWT_ACCESS_EXPIRATION_MINUTES:15}
+    refresh-token-expiration-days: ${JWT_REFRESH_EXPIRATION_DAYS:7}
+    refresh-cookie-name: refresh_token
+    refresh-cookie-secure: ${JWT_COOKIE_SECURE:false}
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
